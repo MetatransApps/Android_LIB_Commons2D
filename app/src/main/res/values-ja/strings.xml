@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="menu_joystick">移動用ジョイスティック</string>
+    <string name="menu_joystick_moveleft">左</string>
+    <string name="menu_joystick_moveright">右</string>
+
+</resources>

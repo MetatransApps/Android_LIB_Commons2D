@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="menu_joystick">Cần điều khiển di chuyển</string>
+    <string name="menu_joystick_moveleft">Trái</string>
+    <string name="menu_joystick_moveright">Phải</string>
+
+</resources>

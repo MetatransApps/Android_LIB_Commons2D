@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="menu_joystick">이동 조이스틱</string>
+    <string name="menu_joystick_moveleft">왼쪽</string>
+    <string name="menu_joystick_moveright">오른쪽</string>
+
+</resources>

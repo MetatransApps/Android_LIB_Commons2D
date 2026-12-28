@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="menu_joystick">Rörelsejoystick</string>
+    <string name="menu_joystick_moveleft">Vänster</string>
+    <string name="menu_joystick_moveright">Höger</string>
+
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="menu_joystick">Джойстик за движение</string>
+    <string name="menu_joystick_moveleft">Вляво</string>
+    <string name="menu_joystick_moveright">Вдясно</string>
+
+</resources>

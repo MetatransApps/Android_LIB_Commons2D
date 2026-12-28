@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="menu_joystick">عصا التحكم بالحركة</string>
+    <string name="menu_joystick_moveleft">يسار</string>
+    <string name="menu_joystick_moveright">يمين</string>
+
+</resources>

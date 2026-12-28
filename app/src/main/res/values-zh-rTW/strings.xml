@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="menu_joystick">移動搖桿</string>
+    <string name="menu_joystick_moveleft">左側</string>
+    <string name="menu_joystick_moveright">右側</string>
+
+</resources>

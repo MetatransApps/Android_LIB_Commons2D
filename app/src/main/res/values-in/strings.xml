@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="menu_joystick">Joystick gerak</string>
+    <string name="menu_joystick_moveleft">Kiri</string>
+    <string name="menu_joystick_moveright">Kanan</string>
+
+</resources>
