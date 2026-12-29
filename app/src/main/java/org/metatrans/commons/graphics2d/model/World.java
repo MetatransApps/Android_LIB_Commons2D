@@ -1,6 +1,8 @@
 package org.metatrans.commons.graphics2d.model;
 
 
+import java.io.IOException;
+import java.io.ObjectInputStream;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -88,6 +90,7 @@ public abstract class World implements IWorld {
 	private transient IShapeSet blockers;
 	private transient IShapeSet ground;
 	private transient List<IEntity2D> buffer_ground;
+	private transient List<IEntity2D> cameraSizedGround;
 	
 	private transient Paint paint_background;
 
@@ -106,6 +109,20 @@ public abstract class World implements IWorld {
 		popup_frames = new ArrayList<>();
 
 		init(_activity);
+	}
+
+
+	/**
+	 * Saved games from versions before popup_frames existed deserialize with this field as null.
+	 */
+	private void readObject(ObjectInputStream ois) throws ClassNotFoundException, IOException {
+
+		ois.defaultReadObject();
+
+		if (popup_frames == null) {
+
+			popup_frames = new ArrayList<>();
+		}
 	}
 
 
@@ -384,8 +401,10 @@ public abstract class World implements IWorld {
 		if (buffer_ground == null) {
 			buffer_ground = new ArrayList<IEntity2D>();
 		} else {
-			buffer_ground.clear();	
+			buffer_ground.clear();
 		}
+		//The shape sets skip envelopes equal to the test rectangle, so camera-sized backgrounds have to be added explicitly
+		buffer_ground.addAll(getCameraSizedGround());
 		getGroundSet_NotSolid().intersect(buffer_ground, getCamera(), false);
 		getBlockersSet().intersect(buffer_ground, getCamera(), false);
 		
@@ -490,6 +509,28 @@ public abstract class World implements IWorld {
 		isDirty = false;
 	}
 	
+
+	/**
+	 * Ground entities whose envelope is the camera itself (e.g. full-screen background terrain).
+	 */
+	private List<IEntity2D> getCameraSizedGround() {
+
+		if (cameraSizedGround == null) {
+
+			cameraSizedGround = new ArrayList<IEntity2D>();
+
+			for (Entity2D_Ground entity: groundEntities_NotSolid) {
+
+				if (entity.getEnvelop() == getCamera()) {
+
+					cameraSizedGround.add(entity);
+				}
+			}
+		}
+
+		return cameraSizedGround;
+	}
+
 
 	public boolean hasToDrawPlayerLast() {
 
