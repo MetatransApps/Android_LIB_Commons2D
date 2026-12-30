@@ -6,6 +6,8 @@ import org.metatrans.commons.app.Application_Base;
 import org.metatrans.commons.cfg.colours.ConfigurationUtils_Colours;
 import org.metatrans.commons.cfg.colours.IConfigurationColours;
 import org.metatrans.commons.engagement.leaderboards.View_Achievements_And_Leaderboards_Base;
+import org.metatrans.commons.engagement.reminders.ReminderEvents;
+import org.metatrans.commons.engagement.reminders.ResultScreenSignal;
 import org.metatrans.commons.graphics2d.app.Application_2D_Base;
 import org.metatrans.commons.graphics2d.main.Activity_Main_Base2D;
 import org.metatrans.commons.ui.ButtonAreaClick_Image;
@@ -32,6 +34,10 @@ public abstract class View_Main_Base extends View_Surface_Base {
 	
 	
 	private boolean initialized = false;
+
+
+	//Inactivity reminders: first frame of the level completed screen (same Activity, no lifecycle transition)
+	private final ResultScreenSignal reminderLevelCompletedSignal = new ResultScreenSignal();
 	
 	
 	private RectF rectf_main;
@@ -278,7 +284,16 @@ public abstract class View_Main_Base extends View_Surface_Base {
 		
 		button_menu.draw(canvas);
 		
-		if (isLevelCompleted()) {
+		boolean levelCompleted = isLevelCompleted();
+		
+		//Inactivity reminders (opt-in per application): the level completed screen is now presented,
+		//a pending permission request is evaluated on the main thread against the then current state
+		if (reminderLevelCompletedSignal.onFrame(levelCompleted)) {
+			
+			ReminderEvents.onResultScreenShown(getContext());
+		}
+		
+		if (levelCompleted) {
 			
 			int count_stars = Application_2D_Base.getInstance().getGameData().last_count_stars;
 			

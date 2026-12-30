@@ -11,6 +11,7 @@ import org.metatrans.commons.graphics2d.app.Application_2D_Base;
 import org.metatrans.commons.graphics2d.model.GameData;
 import org.metatrans.commons.graphics2d.model.UserSettings;
 import org.metatrans.commons.graphics2d.model.World;
+import org.metatrans.commons.engagement.reminders.ReminderEvents;
 
 import android.app.Activity;
 import android.graphics.Canvas;
@@ -110,6 +111,9 @@ public abstract class Entity2D_Player extends Entity2D_Moving {
 				Application_2D_Base.getInstance().getUserSettings(), -1);
 		
 		Application_Base.getInstance().storeGameData();
+
+		//Inactivity reminders (opt-in per application): a genuine game over
+		ReminderEvents.onEvent(Application_Base.getInstance(), ReminderEvents.EVENT_GAME_OVER);
 
 
 		//Check for new record
